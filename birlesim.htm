@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Öğrenci Hali Geçişi</title>
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  background:#245eff;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+h1{
+  margin-bottom:20px;
+  font-size:28px;
+}
+
+#startBtn{
+  padding:12px 26px;
+  font-size:17px;
+  cursor:pointer;
+  margin-bottom:25px;
+  background:#0f172a;
+  color:#fff;
+  border:2px solid #93c5fd;
+}
+
+#wrap{
+  position:relative;
+  width:60%;
+  max-width:600px;
+  aspect-ratio:16/9;
+}
+
+video{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:10px;
+  transition:opacity .4s;
+}
+
+#videoB{opacity:0;}
+
+#label{
+  position:absolute;
+  top:10px;
+  left:10px;
+  background:rgba(0,0,0,.6);
+  padding:6px 12px;
+  border-radius:6px;
+  font-size:14px;
+}
+
+#controls{
+  width:60%;
+  max-width:600px;
+  display:flex;
+  justify-content:space-between;
+  margin-top:18px;
+}
+
+#controls button{
+  padding:10px 22px;
+  font-size:15px;
+  cursor:pointer;
+  color:#fff;
+  background:#0f172a;
+  border:2px solid #93c5fd;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Bir Öğrencinin İki Hali</h1>
+
+<button id="startBtn">Başlat</button>
+
+<div id="wrap">
+  <div id="label">Çalışkan ve Düzenli</div>
+  <video id="videoA" src="iyi.mp4"></video>
+  <video id="videoB" src="kotu.mp4"></video>
+</div>
+
+<div id="controls">
+  <button onclick="switchCam('A')">Çalışkan ve Düzenli</button>
+  <button onclick="switchCam('B')">Düzensiz ve Az Çalışan</button>
+</div>
+
+<script>
+const A = document.getElementById("videoA");
+const B = document.getElementById("videoB");
+const startBtn = document.getElementById("startBtn");
+const label = document.getElementById("label");
+
+let running = false;
+
+function setTheme(mode){
+  if(mode==="iyi"){
+    document.body.style.background="#245eff";
+    startBtn.style.background="#0f172a";
+  }else{
+    document.body.style.background="#dc2626";
+    startBtn.style.background="#450a0a";
+  }
+}
+
+startBtn.onclick=()=>{
+  A.play();
+  B.play();
+  A.muted=false;
+  B.muted=true;
+  running=true;
+  startBtn.style.display="none";
+  setTheme("iyi");
+};
+
+function switchCam(cam){
+  if(!running) return;
+
+  const t=A.currentTime;
+  A.currentTime=t;
+  B.currentTime=t;
+
+  if(cam==="A"){
+    A.style.opacity=1;
+    B.style.opacity=0;
+    A.muted=false;
+    B.muted=true;
+    label.innerText="Çalışkan ve Düzenli";
+    setTheme("iyi");
+  }else{
+    A.style.opacity=0;
+    B.style.opacity=1;
+    A.muted=true;
+    B.muted=false;
+    label.innerText="Düzensiz ve Az Çalışan";
+    setTheme("kotu");
+  }
+}
+</script>
+
+</body>
+</html>
